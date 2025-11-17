@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Fit Explainer</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Job Fit Explainer</h1>
+            <p class="subtitle">تحليل التوافق بين الملف الشخصي والوظيفة</p>
+        </header>
+
+        <main>
+            <form id="fitForm">
+                <div class="form-group">
+                    <label for="user_text">الملف الشخصي للمستخدم / User Profile:</label>
+                    <textarea 
+                        id="user_text" 
+                        name="user_text" 
+                        rows="6" 
+                        placeholder="الصق الملف الشخصي للمستخدم هنا... / Paste user profile here..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="job_text">وصف الوظيفة / Job Description:</label>
+                    <textarea 
+                        id="job_text" 
+                        name="job_text" 
+                        rows="6" 
+                        placeholder="الصق وصف الوظيفة هنا... / Paste job description here..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="language">اللغة / Language:</label>
+                    <select id="language" name="language">
+                        <option value="ar">العربية (Arabic)</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="submitBtn" class="submit-btn">
+                    <span id="submitText">تحليل التوافق / Analyze Fit</span>
+                    <span id="loadingText" class="hidden">جارِ التحليل... / Analyzing...</span>
+                </button>
+            </form>
+
+            <div id="results" class="results hidden">
+                <h2>النتائج / Results</h2>
+
+                <div id="errorMessage" class="error hidden"></div>
+
+                <div id="resultContent">
+                    <section class="result-section">
+                        <h3>الملخص / Summary</h3>
+                        <p id="summary" class="summary-text"></p>
+                    </section>
+
+                    <section class="result-section">
+                        <h3>أسباب التوافق / Fit Reasons</h3>
+                        <div id="fitReasons" class="fit-reasons"></div>
+                    </section>
+
+                    <section class="result-section">
+                        <h3>مصفوفة مطابقة المهارات / Skill Match Matrix</h3>
+                        <div class="table-container">
+                            <table id="skillMatrix" class="skill-table">
+                                <thead>
+                                    <tr>
+                                        <th>المتطلب / Requirement</th>
+                                        <th>الإشارات المطابقة / Matched Signals</th>
+                                        <th>قوة المطابقة / Match Strength</th>
+                                        <th>ملاحظات / Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="skillMatrixBody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="result-section">
+                        <h3>الفجوات / Gaps</h3>
+                        <div id="gaps" class="gaps"></div>
+                    </section>
+
+                    <section class="result-section">
+                        <h3>الثقة / Confidence</h3>
+                        <div class="confidence-container">
+                            <div class="confidence-bar">
+                                <div id="confidenceFill" class="confidence-fill"></div>
+                            </div>
+                            <span id="confidenceValue" class="confidence-value"></span>
+                        </div>
+                    </section>
+
+                    <section id="warningsSection" class="result-section hidden">
+                        <h3>تحذيرات / Warnings</h3>
+                        <ul id="warnings" class="warnings"></ul>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Job Fit Explainer. Powered by DeepSeek LLM.</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+
